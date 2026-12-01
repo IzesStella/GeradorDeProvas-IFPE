@@ -42,7 +42,7 @@ const NIVEIS_SOBRE = [
   { nome: 'Fácil', classe: 'nivel-facil', texto: 'Muito presentes nas Miniprovas, são focadas na aplicação direta da sintaxe e dos fundamentos do tópico avaliado. Focam na fixação de um único conceito por vez. Embora utilizem conceitos anteriores (como um laço que contém um if), o objetivo central é testar a compreensão inicial e a estruturação básica do algoritmo.' },
   { nome: 'Média', classe: 'nivel-media', texto: 'Questões que exigem a combinação simultânea de conceitos lógicos. O estudante precisa unir e aplicar diferentes estruturas em conjunto, como, por exemplo, utilizar condicionais operando dentro de laços. Diferente do nível fácil, o foco não é apenas testar a sintaxe, mas sim a capacidade do aluno de estruturar e acompanhar o fluxo do código.' },
   { nome: 'Difícil', classe: 'nivel-dificil', texto: 'Demanda maior capacidade de abstração e foca nos conceitos de nível avançado da ementa. A diferença para o nível médio não está nos assuntos abordados, mas sim na profundidade do raciocínio lógico. O nível difícil exige a construção de soluções mais trabalhosas para serem pensadas e organizadas, além da resolução de testes de mesa mais longos.' },
-  { nome: 'Muito Difícil', classe: 'nivel-muito-dificil', texto: 'Questões das avaliações finais projetadas para valer a nota máxima. Cobram a resolução de problemas sob restrições estipuladas no enunciado (como, por exemplo, implementar um subprograma utilizando apenas recursão, sem a utilização de laços).' }
+  { nome: 'Muito Difícil', classe: 'nivel-muito-dificil', texto: 'Questões com perfil de desafio, projetadas para valer nota máxima. Podem exigir a resolução de um problema sem utilizar laços, a execução de funções recursivas ou a modelagem das classes de um sistema.' }
 ];
 
 interface ModalSobreProps {
@@ -159,7 +159,7 @@ const NIVEIS_GUIA = [
   },
   {
     nome: 'Muito Difícil', classe: 'nivel-muito-dificil',
-    criterio: 'Questões com perfil de desafio ou questão extra. Cobram a resolução de problemas obedecendo a restrições específicas estipuladas no enunciado.',
+    criterio: 'Questões com perfil de desafio ou questão extra. Podem exigir a resolução de um problema sem utilizar laços, a execução de funções recursivas ou a modelagem das classes de um sistema.',
     exemplo: '"Implemente um subprograma capaz de, dado um número ímpar n, imprimir um padrão losangular de n linhas [...] Observação: soluções que utilizem laços valem até 2 pontos, soluções sem a utilização de laços, valem até 10 pontos."',
     fonte: 'Primeira Recuperação Individual - IPI · 2024.01'
   }

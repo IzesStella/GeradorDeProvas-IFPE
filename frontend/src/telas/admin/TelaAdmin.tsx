@@ -97,7 +97,7 @@ export function TelaAdmin({ onSair }: TelaAdminProps) {
   // Aplica a busca e os filtros
   const termo = normalizar(busca.trim());
   const filtradas = questoes.filter(q => {
-    const camposBuscados = [q.enunciado, q.topico, q.origem, q.ano, q.nivel_dificuldade, q.tipo_questao, q.id];
+    const camposBuscados = [q.enunciado, q.codigo_typescript, q.topico, q.origem, q.ano, q.nivel_dificuldade, q.tipo_questao, q.id];
     return (
       camposBuscados.some(campo => normalizar(campo).includes(termo)) &&
       (!filtroTopico || q.topico === filtroTopico) &&
@@ -129,7 +129,7 @@ export function TelaAdmin({ onSair }: TelaAdminProps) {
         <div className="admin-filtros">
           <div className="admin-busca">
             <IconeLinha nome="lupa" />
-            <input className="admin-entrada" type="text" placeholder="Buscar por enunciado, tópico, ano, tipo..." value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Buscar questões" />
+            <input className="admin-entrada" type="text" placeholder="Buscar por enunciado, código, tópico, ano, tipo..." value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Buscar questões" />
           </div>
           <Filtro rotulo="Tópico" todos="Todos" valor={filtroTopico} opcoes={TOPICOS_CADASTRO} onMudar={setFiltroTopico} />
           <Filtro rotulo="Tipo" todos="Todos" valor={filtroTipo} opcoes={TIPOS} onMudar={setFiltroTipo} />
