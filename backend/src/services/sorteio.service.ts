@@ -23,13 +23,6 @@ const SEGUNDA_UNIDADE_FINAL: FiltroSorteio[] = [
   { muitoDificil: true }
 ];
 
-function composicaoMiniprova(topico: string): FiltroSorteio[] {
-  return [
-    { tipo: 'Implementação', topicos: [topico], apenasMiniprovas: true },
-    { tipo: 'Execução de Código', topicos: [topico], apenasMiniprovas: true }
-  ];
-}
-
 export const SorteioService = {
   async gerarSimulado(filtros: any) {
     const topicosEscolhidos: string[] = filtros.topicos ?? [];
@@ -39,8 +32,7 @@ export const SorteioService = {
     switch (filtros.modo) {
       case 'miniprova':
         if (topicosEscolhidos.length === 0) return [];
-        if (topicosEscolhidos[0] === 'Tipos') return sortearMiniprovaDeTipos();
-        return sortearPorComposicao(composicaoMiniprova(topicosEscolhidos[0]), topicos);
+        return sortearMiniprova(topicosEscolhidos[0]);
       case 'unidade1':
         return sortearPorComposicao(PRIMEIRA_UNIDADE, topicos);
       case 'unidade2':
@@ -66,19 +58,18 @@ async function sortearPorComposicao(composicao: FiltroSorteio[], topicosDaUnidad
   return prova;
 }
 
-// Nas miniprovas de Tipos, a segunda questão depende da primeira. Por isso, as duas são
-// sorteadas da mesma miniprova, na ordem. A segunda pode ser de qualquer tipo: se o ADM
-// cadastrar uma miniprova de Tipos com Execução de Código, ela também é sorteada.
-async function sortearMiniprovaDeTipos() {
-  const filtro = { topicos: ['Tipos'], apenasMiniprovas: true };
+// Sorteia uma questão de Implementação e uma de Execução de Código do tópico escolhido.
+// Se o tópico ainda não tiver questão de Execução, a segunda também é de Implementação.
+async function sortearMiniprova(topico: string) {
+  const filtro = { topicos: [topico], apenasMiniprovas: true };
   const primeira = await QuestaoRepository.sortearUma({ ...filtro, tipo: 'Implementação' }, []);
-  if (!primeira) return [];
+  const ids = primeira ? [primeira.id] : [];
 
-  const segunda = await QuestaoRepository.sortearUma(
-    { ...filtro, origem: primeira.origem, ano: primeira.ano },
-    [primeira.id]
-  );
-  return [primeira, segunda].filter(Boolean).sort((a, b) => a.id - b.id);
+  const segunda =
+    await QuestaoRepository.sortearUma({ ...filtro, tipo: 'Execução de Código' }, ids) ??
+    await QuestaoRepository.sortearUma({ ...filtro, tipo: 'Implementação' }, ids);
+
+  return [primeira, segunda].filter(Boolean);
 }
 
 // O tópico Laços inclui as duas partes em que ele é dividido nas miniprovas
