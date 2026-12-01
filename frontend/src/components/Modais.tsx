@@ -81,7 +81,7 @@ export function ModalSobre({ aberto, aoFechar }: ModalSobreProps) {
               <div className="sobre-modelo">
                 <strong>Miniprovas</strong>
                 <em>2 questões</em>
-                <span>Avaliações semanais. O sistema sempre gerará uma questão de Implementação (onde você deve escrever o código do zero) e uma de Execução (onde você faz o teste de mesa para descobrir a saída do console).</span>
+                <span>Avaliações semanais. O sistema gera uma questão de Implementação (onde você deve escrever o código do zero) e uma de Execução (onde você faz o teste de mesa para descobrir a saída do console). No tópico Tipos, as duas são de Implementação.</span>
               </div>
               <div className="sobre-modelo">
                 <strong>Avaliações maiores</strong>

@@ -6,6 +6,8 @@ export interface FiltroSorteio {
   topicos?: string[];
   muitoDificil?: boolean;
   apenasMiniprovas?: boolean;
+  origem?: string;
+  ano?: string;
 }
 
 // Todo o SQL da tabela questoes fica neste arquivo
@@ -25,6 +27,8 @@ export const QuestaoRepository = {
     ];
     if (filtro.tipo) condicoes.push(`tipo_questao = ${parametro(filtro.tipo)}`);
     if (filtro.topicos) condicoes.push(`topico = ANY(${parametro(filtro.topicos)})`);
+    if (filtro.origem) condicoes.push(`origem = ${parametro(filtro.origem)}`);
+    if (filtro.ano) condicoes.push(`ano = ${parametro(filtro.ano)}`);
 
     const sql = `SELECT * FROM questoes WHERE ${condicoes.join(' AND ')} ORDER BY RANDOM() LIMIT 1`;
     const { rows } = await pool.query(sql, valores);

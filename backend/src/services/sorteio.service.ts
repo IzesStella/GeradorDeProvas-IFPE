@@ -1,7 +1,7 @@
 import { QuestaoRepository, FiltroSorteio } from '../repositories/questao.repository.js';
 import { montarModeloLivre } from './modelo-livre.service.js';
 
-// Composição fixa dos modelos de avaliação (Tabela 3 do relatório).
+// Composição fixa dos modelos de avaliação (Tabelas 2 a 4 do relatório).
 // Cada item é uma posição da prova, na ordem em que aparece.
 // Posições sem tópico definido usam os tópicos da unidade enviados pela tela.
 const PRIMEIRA_UNIDADE: FiltroSorteio[] = [
@@ -39,6 +39,7 @@ export const SorteioService = {
     switch (filtros.modo) {
       case 'miniprova':
         if (topicosEscolhidos.length === 0) return [];
+        if (topicosEscolhidos[0] === 'Tipos') return sortearMiniprovaDeTipos();
         return sortearPorComposicao(composicaoMiniprova(topicosEscolhidos[0]), topicos);
       case 'unidade1':
         return sortearPorComposicao(PRIMEIRA_UNIDADE, topicos);
@@ -63,6 +64,21 @@ async function sortearPorComposicao(composicao: FiltroSorteio[], topicosDaUnidad
     if (questao) prova.push(questao);
   }
   return prova;
+}
+
+// Nas miniprovas de Tipos, a segunda questão depende da primeira. Por isso, as duas são
+// sorteadas da mesma miniprova, na ordem. A segunda pode ser de qualquer tipo: se o ADM
+// cadastrar uma miniprova de Tipos com Execução de Código, ela também é sorteada.
+async function sortearMiniprovaDeTipos() {
+  const filtro = { topicos: ['Tipos'], apenasMiniprovas: true };
+  const primeira = await QuestaoRepository.sortearUma({ ...filtro, tipo: 'Implementação' }, []);
+  if (!primeira) return [];
+
+  const segunda = await QuestaoRepository.sortearUma(
+    { ...filtro, origem: primeira.origem, ano: primeira.ano },
+    [primeira.id]
+  );
+  return [primeira, segunda].filter(Boolean).sort((a, b) => a.id - b.id);
 }
 
 // O tópico Laços inclui as duas partes em que ele é dividido nas miniprovas
