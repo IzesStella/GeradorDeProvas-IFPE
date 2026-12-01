@@ -166,7 +166,7 @@ export function FormularioQuestao({ aberto, questao, aoFechar, aoSalvar }: Formu
                   </select>
                 </Campo>
                 <Campo rotulo="Período (ano)">
-                  <input type="text" value={campos.ano} onChange={alterar('ano')} placeholder="Ex: 2025.1" required className="admin-entrada" />
+                  <input type="text" value={campos.ano} onChange={alterar('ano')} placeholder="Ex: 2025.01" required className="admin-entrada" />
                 </Campo>
               </div>
 
