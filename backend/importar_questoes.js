@@ -10,79 +10,70 @@ const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
 });
 
-async function importarTodasAsProvas() {
-  console.log("Iniciando...");
+const PASTAS = [
+  // Miniprovas
+  './dados_miniprovas/miniprovas_execucaocondicional',
+  './dados_miniprovas/miniprovas_operadoreslogicos',
+  './dados_miniprovas/miniprovas_operadorestiposvariaveis',
+  './dados_miniprovas/miniprovas_laços1',
+  './dados_miniprovas/miniprovas_laços2',
+  './dados_miniprovas/miniprovas_subprogramas',
+  './dados_miniprovas/miniprovas_vetores',
+  './dados_miniprovas/miniprovas_arrays',
+  './dados_miniprovas/miniprovas_tipos',
+  // Provas Maiores
+  './dados_provas/provas_1unidade',
+  './dados_provas/provas_2unidade',
+  './dados_provas/provas_final'
+];
 
-  const pastasDeProvas = [
-    // Miniprovas
-    './dados_miniprovas/miniprovas_execucaocondicional',
-    './dados_miniprovas/miniprovas_operadoreslogicos',
-    './dados_miniprovas/miniprovas_operadorestiposvariaveis',
-    './dados_miniprovas/miniprovas_laços1',
-    './dados_miniprovas/miniprovas_laços2',
-    './dados_miniprovas/miniprovas_subprogramas',
-    './dados_miniprovas/miniprovas_vetores',
-    './dados_miniprovas/miniprovas_arrays',
-    './dados_miniprovas/miniprovas_tipos',
-    // Provas Maiores
-    './dados_provas/provas_1unidade',
-    './dados_provas/provas_2unidade',
-    './dados_provas/provas_final'
-  ];
+const SQL_INSERIR = `
+  INSERT INTO questoes (topico, enunciado, codigo_typescript, nivel_dificuldade, tipo_questao, tabela_enunciado, easter_egg_conteudo, origem, ano)
+  VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9);
+`;
+
+// OBS!!! Preenche o banco na instalação do sistema. Só roda com a tabela vazia, para não
+// apagar nem duplicar as questões que o docente cadastrar depois pelo painel.
+async function importarQuestoes() {
+  const conexao = await pool.connect();
 
   try {
-    console.log("Limpando o banco de dados antigo para evitar clones...");
-    await pool.query('TRUNCATE TABLE questoes RESTART IDENTITY CASCADE;');
-    console.log("Banco de dados limpo! Começando a importação...");
+    const { rows } = await conexao.query('SELECT COUNT(*) AS total FROM questoes');
+    if (Number(rows[0].total) > 0) {
+      console.log(`O banco já tem ${rows[0].total} questões. Nada foi alterado.`);
+      return;
+    }
 
-    let totalQuestoes = 0;
+    // Se algo falhar no meio, o ROLLBACK desfaz tudo e a tabela continua vazia
+    await conexao.query('BEGIN');
+    let total = 0;
 
-    for (const pasta of pastasDeProvas) {
-      if (!fs.existsSync(pasta)) {
-        console.log(`⚠️ Pasta não encontrada, pulando: ${pasta}`);
-        continue;
-      }
-
-      const arquivos = fs.readdirSync(pasta);
+    for (const pasta of PASTAS) {
+      const arquivos = fs.readdirSync(pasta).filter(arquivo => arquivo.endsWith('.json'));
 
       for (const arquivo of arquivos) {
-        if (arquivo.endsWith('.json')) {
-          const caminhoCompleto = path.join(pasta, arquivo);
-          const arquivoBruto = fs.readFileSync(caminhoCompleto, 'utf-8');
-          const questoes = JSON.parse(arquivoBruto);
+        const questoes = JSON.parse(fs.readFileSync(path.join(pasta, arquivo), 'utf-8'));
 
-          console.log(`Lendo o arquivo ${arquivo} (${questoes.length} questões)...`);
-
-          for (const questao of questoes) {
-            const sql = `
-              INSERT INTO questoes (topico, enunciado, codigo_typescript, nivel_dificuldade, tipo_questao, tabela_enunciado, easter_egg_conteudo, origem, ano) 
-              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9);
-            `;
-            const values = [
-              questao.topico,
-              questao.enunciado,
-              questao.codigo_typescript,
-              questao.nivel_dificuldade,
-              questao.tipo_questao,
-              questao.tabela_enunciado ? JSON.stringify(questao.tabela_enunciado) : null,
-              questao.easter_egg_conteudo,
-              questao.origem,
-              questao.ano
-            ];
-            await pool.query(sql, values);
-          }
-          console.log(`Arquivo ${arquivo} importado com sucesso!`);
-          totalQuestoes += questoes.length;
+        for (const q of questoes) {
+          await conexao.query(SQL_INSERIR, [
+            q.topico, q.enunciado, q.codigo_typescript, q.nivel_dificuldade, q.tipo_questao,
+            q.tabela_enunciado ? JSON.stringify(q.tabela_enunciado) : null,
+            q.easter_egg_conteudo, q.origem, q.ano
+          ]);
         }
+        total += questoes.length;
       }
     }
 
-    console.log(`\n🎉 Finalizado com sucesso! Um total de ${totalQuestoes} questões foram salvas no PostgreSQL.`);
+    await conexao.query('COMMIT');
+    console.log(`${total} questões importadas com sucesso.`);
   } catch (erro) {
-    console.error("Erro no processo de importação:", erro.message);
+    await conexao.query('ROLLBACK');
+    console.error('Erro na importação. Nada foi salvo:', erro.message);
   } finally {
+    conexao.release();
     await pool.end();
   }
 }
 
-importarTodasAsProvas();
+importarQuestoes();

@@ -19,7 +19,6 @@ export const QuestaoRepository = {
     };
 
     const condicoes = [
-      'ativo = true',
       `NOT (id = ANY(${parametro(idsJaSorteados)}::int[]))`,
       `origem ${filtro.apenasMiniprovas ? 'ILIKE' : 'NOT ILIKE'} ${parametro('%Miniprova%')}`,
       `nivel_dificuldade ${filtro.muitoDificil ? '=' : '<>'} ${parametro('Muito Difícil')}`
@@ -34,13 +33,13 @@ export const QuestaoRepository = {
 
   // Todas as questões dos tópicos e níveis escolhidos no Modelo Livre
   async buscarParaModeloLivre(topicos: string[], dificuldades: string[]) {
-    const sql = 'SELECT * FROM questoes WHERE ativo = true AND topico = ANY($1) AND nivel_dificuldade = ANY($2)';
+    const sql = 'SELECT * FROM questoes WHERE topico = ANY($1) AND nivel_dificuldade = ANY($2)';
     const { rows } = await pool.query(sql, [topicos, dificuldades]);
     return rows;
   },
 
   async listar() {
-    const sql = 'SELECT * FROM questoes WHERE ativo = true ORDER BY id DESC';
+    const sql = 'SELECT * FROM questoes ORDER BY id DESC';
     const { rows } = await pool.query(sql);
     return rows;
   },

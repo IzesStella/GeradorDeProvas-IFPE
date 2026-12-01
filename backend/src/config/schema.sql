@@ -8,6 +8,5 @@ CREATE TABLE questoes (
     tabela_enunciado JSONB,
     easter_egg_conteudo TEXT,
     origem VARCHAR(255),
-    ano VARCHAR(20),
-    ativo BOOLEAN DEFAULT true
+    ano VARCHAR(20)
 );
