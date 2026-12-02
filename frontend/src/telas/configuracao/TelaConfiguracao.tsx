@@ -100,9 +100,11 @@ export function TelaConfiguracao({ ultimosFiltros, onGerar, onAcessarAdmin }: Te
       </Cabecalho>
 
       <main className="config-conteudo">
-        <div className="apresentacao">
-          <h1>SALP</h1>
-          <p className="apresentacao-subtitulo">Simulador de Avaliações de Lógica de Programação</p>
+         <div className="apresentacao">
+          <div className="marca-pagina">
+            <h1>SALP</h1>
+            <p className="apresentacao-nome">Simulador de Avaliações de Lógica de Programação</p>
+          </div>
           <p>Gere simulados personalizados a partir de um banco de questões baseado nas avaliações aplicadas nos cursos de Sistemas para Internet (TSI) e Informática para Internet (IPI) do <em>Campus</em> Igarassu.</p>
         </div>
 

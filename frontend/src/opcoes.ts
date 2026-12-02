@@ -73,7 +73,7 @@ export const MODELOS: { id: ModoProva; titulo: string; descricao: string }[] = [
   { id: 'livre', titulo: 'Modelo Livre', descricao: 'Personalize manualmente os tópicos e o nível de dificuldade desejado.' },
   { id: 'unidade1', titulo: 'Avaliação da Primeira Unidade', descricao: 'Segue o formato da prova da primeira unidade, com os assuntos até Subprogramas.' },
   { id: 'unidade2', titulo: 'Avaliação da 2ª Unidade / Final', descricao: 'Segue o formato das provas da segunda unidade e final, com Vetores, Arrays e Tipos.' },
-    { id: 'miniprova', titulo: 'Miniprova', descricao: 'Formato de avaliação semanal: 1 questão de Implementação e 1 de Execução (em Tipos, 2 de Implementação).' }
+  { id: 'miniprova', titulo: 'Miniprova', descricao: 'Semanal: 1 questão de Implementação e 1 de Execução (em Tipos, 2 de Implementação).' }
 ];
 
 // O que a tela de configuração preenche (e trava) em cada modelo de prova
