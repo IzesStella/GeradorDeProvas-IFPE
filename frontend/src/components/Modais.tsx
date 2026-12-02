@@ -122,7 +122,7 @@ export function ModalSobre({ aberto, aoFechar }: ModalSobreProps) {
       ) : (
          <div className="sobre-agradecimento">
           <p>
-            O Igara.log está hospedado no servidor do PET Conexão Periferia, grupo do Programa de Educação Tutorial que atua no combate à desinformação na região atendida pelo <em>Campus</em> Igarassu. Agradeço ao grupo pelo apoio na hospedagem, que permite que esta ferramenta de estudo esteja disponível de forma contínua e gratuita a todos os estudantes.
+            O SALP está hospedado no servidor do PET Conexão Periferia, grupo do Programa de Educação Tutorial que atua no combate à desinformação na região atendida pelo <em>Campus</em> Igarassu. Agradeço ao grupo pelo apoio na hospedagem, que permite que esta ferramenta de estudo esteja disponível de forma contínua e gratuita a todos os estudantes.
           </p>
         </div>
       )}
@@ -130,7 +130,7 @@ export function ModalSobre({ aberto, aoFechar }: ModalSobreProps) {
   );
 }
 
-// ---------- Modal Guia de cadastro ----------
+// Modal Guia de cadastro para o ADMIN
 
 const CAMPOS_GUIA = [
   { nome: 'Classificação', texto: 'Defina o assunto da questão (Tópico). Defina se o aluno vai programar (Implementação), fazer teste de mesa (Execução) ou corrigir código (Correção). E o nível de dificuldade.' },

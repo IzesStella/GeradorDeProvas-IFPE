@@ -1,46 +1,46 @@
 import { QuestaoRepository, FiltroSorteio } from '../repositories/questao.repository.js';
 import { montarModeloLivre } from './modelo-livre.service.js';
 
-// Composição fixa dos modelos de avaliação (Tabelas 2 a 4 do relatório).
-// Cada item é uma posição da prova, na ordem em que aparece.
-// Posições sem tópico definido usam os tópicos da unidade enviados pela tela.
+// Composição fixa dos modelos de avaliação (Tabelas 3 e 4 do relatório).
+// Cada item é uma posição da prova, na ordem em que aparece, com os tópicos
+// presentes no acervo de avaliações.
 const PRIMEIRA_UNIDADE: FiltroSorteio[] = [
-  { tipo: 'Implementação', topicos: ['Operadores Lógicos', 'Execução Condicional'] },
+  { tipo: 'Implementação', topicos: ['Operadores Lógicos'] },
   { tipo: 'Implementação', topicos: ['Subprogramas'] },
   { tipo: 'Implementação', topicos: ['Laços'] },
   { tipo: 'Implementação', topicos: ['Subprogramas'] },
-  { tipo: 'Execução de Código' },
-  { tipo: 'Correção de Código' },
-  { muitoDificil: true }
+  { tipo: 'Execução de Código', topicos: ['Subprogramas'] },
+  { tipo: 'Correção de Código', topicos: ['Subprogramas'] },
+  { muitoDificil: true, topicos: ['Recursão - Unidade 1'] }
 ];
 
 const SEGUNDA_UNIDADE_FINAL: FiltroSorteio[] = [
   { tipo: 'Implementação', topicos: ['Vetores'] },
   { tipo: 'Implementação', topicos: ['Arrays'] },
   { tipo: 'Implementação', topicos: ['Tipos'] },
-  { tipo: 'Correção de Código' },
-  { tipo: 'Execução de Código' },
-  { muitoDificil: true }
+  { tipo: 'Correção de Código', topicos: ['Tipos'] },
+  { tipo: 'Execução de Código', topicos: ['Tipos'] },
+  { muitoDificil: true, topicos: ['Tipos', 'Recursão - Unidade 2'] }
 ];
 
 export const SorteioService = {
   async gerarSimulado(filtros: any) {
     const topicosEscolhidos: string[] = filtros.topicos ?? [];
     const dificuldades: string[] = filtros.dificuldades ?? [];
-    const topicos = expandirTopicos(topicosEscolhidos);
 
     switch (filtros.modo) {
       case 'miniprova':
         if (topicosEscolhidos.length === 0) return [];
         return sortearMiniprova(topicosEscolhidos[0]);
       case 'unidade1':
-        return sortearPorComposicao(PRIMEIRA_UNIDADE, topicos);
+        return sortearPorComposicao(PRIMEIRA_UNIDADE);
       case 'unidade2':
       case 'final':
-        return sortearPorComposicao(SEGUNDA_UNIDADE_FINAL, topicos);
+        return sortearPorComposicao(SEGUNDA_UNIDADE_FINAL);
       default: {
         const quantidade = Math.min(parseInt(filtros.quantidade, 10) || 5, 12);
-        const questoes = await QuestaoRepository.buscarParaModeloLivre(topicos, dificuldades);
+        const questoes = await
+        QuestaoRepository.buscarParaModeloLivre(expandirTopicos(topicosEscolhidos), dificuldades);
         return montarModeloLivre(questoes, topicosEscolhidos, dificuldades, quantidade);
       }
     }
@@ -48,11 +48,11 @@ export const SorteioService = {
 };
 
 // Sorteia uma questão para cada posição, na ordem da composição, sem repetir questões
-async function sortearPorComposicao(composicao: FiltroSorteio[], topicosDaUnidade: string[]) {
+async function sortearPorComposicao(composicao: FiltroSorteio[]) {
   const prova: any[] = [];
   for (const posicao of composicao) {
-    const filtro = { ...posicao, topicos: posicao.topicos ?? topicosDaUnidade };
-    const questao = await QuestaoRepository.sortearUma(filtro, prova.map(q => q.id));
+    const questao = await 
+    QuestaoRepository.sortearUma(posicao, prova.map(q => q.id));
     if (questao) prova.push(questao);
   }
   return prova;

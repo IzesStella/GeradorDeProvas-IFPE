@@ -80,7 +80,7 @@ export const MODELOS: { id: ModoProva; titulo: string; descricao: string }[] = [
 export const PREDEFINICOES: Record<Exclude<ModoProva, 'livre'>, { quantidade: number; topicos: string[]; dificuldades: string[] }> = {
   unidade1: {
     quantidade: 7,
-    topicos: ['Operadores, Tipos e Variáveis', 'Operadores Lógicos', 'Execução Condicional', 'Laços', 'Subprogramas', 'Recursão - Unidade 1'],
+    topicos: ['Operadores Lógicos', 'Laços', 'Subprogramas', 'Recursão - Unidade 1'],
     dificuldades: NIVEIS
   },
   unidade2: {
