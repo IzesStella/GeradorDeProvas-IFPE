@@ -65,14 +65,16 @@
 .botao-gerar { height: 48px; padding: 0 34px; border-radius: 10px; border: 0; background: var(--verde); color: var(--sobre-verde); font-size: 16px; font-weight: 700; cursor: pointer; }
 .botao-gerar:hover { filter: brightness(1.08); }
 
-/* Computador (a partir de 1024px de largura): a tela inteira é desenhada em uma única
-   unidade, --u, e por isso tudo cresce e diminui na mesma proporção, sem saltos.
-   --u é o maior tamanho em que o conteúdo cabe na janela, tanto na largura quanto na altura
-   (descontados o cabeçalho e o rodapé). Com 16px, ele equivale ao desenho original */
+/* Computador (a partir de 1024px de largura): a tela inteira, inclusive o cabeçalho e o
+   rodapé, é desenhada em uma única unidade, --u, e por isso tudo cresce e diminui na mesma
+   proporção, sem saltos. Com 16px, ele equivale ao desenho original.
+   --caber é o tamanho em que a tela cabe exatamente na janela (largura e altura).
+   --u acompanha 65% de --caber: assim a tela continua se adaptando ao monitor, mas o zoom
+   do navegador também aumenta e diminui o conteúdo */
 @media (min-width: 1024px) {
   .tela-config {
-    --altura-rodape: calc(47px * var(--zoom-cabecalho));
-    --u: clamp(12px, min(calc(100vw / 89.5), calc((100dvh - var(--altura-cabecalho) - var(--altura-rodape)) * 0.02302)), 40px);
+    --caber: min(calc(100vw / 89.5), calc((100dvh - 2px) / 51.99));
+    --u: clamp(12px, calc(4.2px + var(--caber) * 0.65), 48px);
     height: 100vh; height: 100dvh; overflow-y: auto;
   }
   .config-conteudo { max-width: 1320px; }
@@ -118,9 +120,19 @@
   .botao-gerar { height: calc(var(--u) * 3); padding: 0 calc(var(--u) * 2.125); border-radius: calc(var(--u) * 0.625); font-size: calc(var(--u) * 1); }
   .config-conteudo { max-width: calc(var(--u) * 89.5); padding: calc(var(--u) * 1.25) calc(var(--u) * 3.5); }
 
+  /* Cabeçalho e rodapé desta tela acompanham a mesma escala */
+  .tela-config .cabecalho { gap: calc(var(--u) * 0.75); padding: calc(var(--u) * 0.9375) calc(var(--u) * 2.5); }
+  .tela-config .cabecalho-logo img { height: calc(var(--u) * 2.5); }
+  .tela-config .cabecalho-titulo { font-size: calc(var(--u) * 1.125); }
+  .tela-config .cabecalho-acoes { gap: calc(var(--u) * 0.9375); }
+  .tela-config .cabecalho .botao { font-size: calc(var(--u) * 0.875); padding: calc(var(--u) * 0.5) calc(var(--u) * 0.9375); border-radius: calc(var(--u) * 0.375); }
+  .tela-config .cabecalho .botao-redondo { width: calc(var(--u) * 2); height: calc(var(--u) * 2); font-size: calc(var(--u) * 0.875); }
+  .tela-config .cabecalho .botao-redondo svg { width: calc(var(--u) * 1); height: calc(var(--u) * 1); }
+  .tela-config .rodape { padding: calc(var(--u) * 0.9375); font-size: calc(var(--u) * 0.75); }
+
   /* Espaços um pouco mais justos que no celular, para o conteúdo caber na altura da janela */
   .apresentacao { margin-bottom: calc(var(--u) * 1); }
-  .apresentacao .marca-pagina { margin-bottom: calc(var(--u) * 0.5); }
+  .apresentacao .marca-pagina { margin-bottom: calc(var(--u) * 0.5); border-left-width: calc(var(--u) * 0.3125); }
   .painel { padding: calc(var(--u) * 1.125) calc(var(--u) * 1.5); }
   .painel-topo { padding-bottom: calc(var(--u) * 0.75); margin-bottom: calc(var(--u) * 0.75); }
   .modelo { min-height: calc(var(--u) * 3.25); padding: calc(var(--u) * 0.5) calc(var(--u) * 0.875); }

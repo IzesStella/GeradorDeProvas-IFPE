@@ -65,7 +65,7 @@ button:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
 .botao.primario { background: var(--verde); border-color: var(--verde); color: var(--sobre-verde); }
 .botao.perigo { background: var(--vermelho); border-color: var(--vermelho); color: var(--sobre-verde); }
 .botao.primario:hover, .botao.perigo:hover { filter: brightness(1.08); }
-.botao-redondo { width: 32px; height: 32px; border-radius: 50%; background-color: var(--chip); color: var(--texto); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: 0.2s; padding: 0; font-weight: bold; font-size: 14px; }
+.botao-redondo { width: 32px; height: 32px; border-radius: 50%; background-color: var(--chip); color: var(--texto); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: background-color 0.2s, color 0.2s; padding: 0; font-weight: bold; font-size: 14px; }
 .botao-redondo:hover { background-color: var(--verde); color: var(--sobre-verde); }
 
 /* Rodapé de todas as telas (aumenta junto com o cabeçalho, ver Estrutura.css) */
