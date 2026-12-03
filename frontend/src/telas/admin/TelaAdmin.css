@@ -134,4 +134,22 @@ select.admin-entrada { appearance: none; -webkit-appearance: none; padding-right
   .admin-paginas button { min-width: 46px; height: 46px; font-size: 15px; }
   .admin-janela { width: min(1500px, calc(100% - 64px)); }
 }
+/* Computador (a partir de 1024px de largura): o cabeçalho e o rodapé usam a mesma unidade --u
+   da tela inicial (TelaConfiguracao.css). Assim a barra tem o mesmo tamanho em todas as telas e
+   acompanha o tamanho da janela e o zoom do navegador */
+@media (min-width: 1024px) {
+  .admin {
+    --caber: min(calc(100vw / 89.5), calc((100dvh - 2px) / 51.99));
+    --u: clamp(12px, calc(4.2px + var(--caber) * 0.65), 48px);
+  }
+  .admin .cabecalho { gap: calc(var(--u) * 0.75); padding: calc(var(--u) * 0.9375) calc(var(--u) * 2.5); }
+  .admin .cabecalho-logo img { height: calc(var(--u) * 2.5); }
+  .admin .cabecalho-titulo { font-size: calc(var(--u) * 1.125); }
+  .admin .cabecalho-acoes { gap: calc(var(--u) * 0.9375); }
+  .admin .cabecalho .botao { font-size: calc(var(--u) * 0.875); padding: calc(var(--u) * 0.5) calc(var(--u) * 0.9375); border-radius: calc(var(--u) * 0.375); }
+  .admin .cabecalho .botao-redondo { width: calc(var(--u) * 2); height: calc(var(--u) * 2); font-size: calc(var(--u) * 0.875); }
+  .admin .cabecalho .botao-redondo svg { width: calc(var(--u) * 1); height: calc(var(--u) * 1); }
+  .admin .rodape { padding: calc(var(--u) * 0.9375); font-size: calc(var(--u) * 0.75); line-height: normal; }
+}
+
 @media (prefers-reduced-motion: reduce) { .admin-fundo-escuro, .admin-janela { transition: none; } }

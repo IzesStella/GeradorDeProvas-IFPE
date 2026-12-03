@@ -74,6 +74,27 @@
   .cartao-questao { padding: 18px 16px; }
 }
 
+/* Computador (a partir de 1024px de largura): o cabeçalho e o rodapé usam a mesma unidade --u
+   da tela inicial (TelaConfiguracao.css). Assim a barra tem o mesmo tamanho nas duas telas e
+   acompanha o tamanho da janela e o zoom do navegador.
+   --altura-cabecalho acompanha a altura da barra, para o índice e a rolagem pararem logo abaixo dela */
+@media (min-width: 1024px) {
+  .tela-sistema {
+    --caber: min(calc(100vw / 89.5), calc((100dvh - 2px) / 51.99));
+    --u: clamp(12px, calc(4.2px + var(--caber) * 0.65), 48px);
+    --altura-cabecalho: calc(var(--u) * 4.375 + 1px);
+  }
+  .tela-sistema .cabecalho { gap: calc(var(--u) * 0.75); padding: calc(var(--u) * 0.9375) calc(var(--u) * 2.5); }
+  .tela-sistema .cabecalho-logo img { height: calc(var(--u) * 2.5); }
+  .tela-sistema .cabecalho-titulo { font-size: calc(var(--u) * 1.125); }
+  .tela-sistema .cabecalho-acoes { gap: calc(var(--u) * 0.9375); }
+  .tela-sistema .cabecalho .botao { font-size: calc(var(--u) * 0.875); padding: calc(var(--u) * 0.5) calc(var(--u) * 0.9375); border-radius: calc(var(--u) * 0.375); }
+  .tela-sistema .cabecalho .botao-redondo { width: calc(var(--u) * 2); height: calc(var(--u) * 2); font-size: calc(var(--u) * 0.875); }
+  .tela-sistema .cabecalho .botao-redondo svg { width: calc(var(--u) * 1); height: calc(var(--u) * 1); }
+  .tela-sistema .simulado-contagem { font-size: calc(var(--u) * 0.875); }
+  .tela-sistema .rodape { padding: calc(var(--u) * 0.9375); font-size: calc(var(--u) * 0.75); }
+}
+
 /* ---------- Versão para impressão (PDF) ---------- */
 
 /* Versão para impressão: escondida na tela, só aparece ao imprimir */
